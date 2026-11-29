@@ -1,16 +1,16 @@
 {
   "name": "react-app-simple-book-search-graphql",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "server:preview": "node --env-file=.env server/index.js",
+    "server:start": "node --env-file=.env server/index.js",
     "server:watch": "node --env-file=.env --watch server/index.js",
     "ui:dev": "vite",
     "ui:build": "vite build",
     "ui:preview": "vite preview",
-    "start": "npm run ui:build && npm run server:preview"
+    "ui:start":"npm run ui:build && npm run ui:preview"
   },
   "type": "module",
   "keywords": [],
