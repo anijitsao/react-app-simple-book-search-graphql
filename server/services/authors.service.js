@@ -3,11 +3,11 @@ import {
     closeConnectionToDB,
     selectDB,
     convertToObjectId,
-  } from "../helpers/dbHelpers.js";
-  
+  } from "../utils/db.utils.js";
+
   // all the db related process variables
   const { DB_NAME, COLLECTION_AUTHORS } = process.env;
-  
+
   const findAuthorsFromDB = async () => {
     // create the connection
     const client = createConnectionToDB();
@@ -23,7 +23,7 @@ import {
       await closeConnectionToDB(client);
     }
   };
-  
+
   const addAuthorToDB = async (bookToAdd) => {
     // create the connection
     const client = createConnectionToDB();
@@ -40,7 +40,7 @@ import {
       await closeConnectionToDB(client);
     }
   };
-  
+
   const deleteAuthorFromDB = async (bookToDelete) => {
     // create the connection
     const client = createConnectionToDB();
@@ -57,7 +57,7 @@ import {
       await closeConnectionToDB(client);
     }
   };
-  
+
   const updateAuthorToDB = async (bookToUpdate) => {
     console.log("Author to update", bookToUpdate);
     // create the connection
@@ -78,6 +78,5 @@ import {
       await closeConnectionToDB(client);
     }
   };
-  
+
   export { findAuthorsFromDB, addAuthorToDB, deleteAuthorFromDB, updateAuthorToDB };
-  

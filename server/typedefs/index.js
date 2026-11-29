@@ -1,8 +1,8 @@
 // local dependencies
-import { booksTypeDefs } from "./bookTypedef.js";
-import { helloTypeDefs } from "./helloTypedef.js";
-import { authorsTypeDefs } from "./authorTypedef.js";
-import { authTypeDefs } from "./authTypedef.js";
+import { booksTypeDefs } from "./book.typedef.js";
+import { helloTypeDefs } from "./hello.typedef.js";
+import { authorsTypeDefs } from "./author.typedef.js";
+import { authTypeDefs } from "./auth.typedef.js";
 
 // merging all the type definitions in an array
 const typeDefs = [booksTypeDefs, helloTypeDefs, authorsTypeDefs, authTypeDefs];

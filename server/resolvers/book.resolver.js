@@ -4,8 +4,8 @@ import {
   addBookToDB,
   deleteBookFromDB,
   updateBookToDB,
-} from "../dbRelated/booksDbOps.js";
-import { verifyJWTToken } from "../helpers/jwtHelpers.js";
+} from "../services/books.service.js";
+import { verifyJWTToken } from "../utils/jwt.utils.js";
 
 const resolvers = {
   Query: {

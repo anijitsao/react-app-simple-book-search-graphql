@@ -1,6 +1,5 @@
-import { useLazyQuery } from "@apollo/client";
+import { useLazyQuery } from "@apollo/client/react";
 import { useContext, useState } from "react";
-import { v4 as uuidv4 } from "uuid";
 
 // css
 import "../css/login.css";

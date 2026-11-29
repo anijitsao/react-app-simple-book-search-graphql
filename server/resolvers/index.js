@@ -1,7 +1,7 @@
-import { resolvers as helloResolvers } from "./helloResolver.js";
-import { resolvers as bookResolvers } from "./bookResolver.js";
-import { resolvers as authorResolvers } from "./authorResolver.js";
-import { resolvers as authResolvers } from "./authResolver.js";
+import { resolvers as helloResolvers } from "./hello.resolver.js";
+import { resolvers as bookResolvers } from "./book.resolver.js";
+import { resolvers as authorResolvers } from "./author.resolver.js";
+import { resolvers as authResolvers } from "./auth.resolver.js";
 
 const resolvers = {
   Query: {

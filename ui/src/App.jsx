@@ -2,10 +2,10 @@
 import {
   ApolloClient,
   InMemoryCache,
-  ApolloProvider,
-  createHttpLink,
+  HttpLink,
 } from "@apollo/client";
-import { setContext } from "@apollo/client/link/context";
+import { ApolloProvider } from "@apollo/client/react";
+import { SetContextLink } from "@apollo/client/link/context";
 import { useState } from "react";
 
 // components
@@ -21,11 +21,11 @@ import { Constants } from "./Constants";
 const allConstants = Constants();
 
 // link and auth token set up
-const httpLink = createHttpLink({
+const httpLink = new HttpLink({
   uri: allConstants.GRAPHQL_URL,
 });
 
-const authLink = setContext((parent, context) => {
+const authLink = new SetContextLink((parent, context) => {
   console.log("parent", parent, " and context ", context);
 
   // adding authorization headers to current context
