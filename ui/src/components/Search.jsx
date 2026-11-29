@@ -1,5 +1,5 @@
 // npm dependencies
-import { useLazyQuery } from "@apollo/client";
+import { useLazyQuery } from "@apollo/client/react";
 import { useState } from "react";
 
 // local dependencies

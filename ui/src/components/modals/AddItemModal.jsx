@@ -1,5 +1,5 @@
 // npm dependencies
-import { useMutation } from "@apollo/client";
+import { useMutation } from "@apollo/client/react";
 import { useState } from "react";
 
 // css
@@ -7,20 +7,21 @@ import "../../css/modals.css";
 
 // local dependencies
 import { allGraphQLQueries } from "../AllGraphQLQueries";
+import Loading from "../Loading";
 import Notification from "../Notification";
 
-export default function EditItemModal(props) {
+export default function AddItemModal(props) {
   const [itemDetails, setItemDetails] = useState({
-    bookName: props?.itemToEdit?.name,
-    published: props?.itemToEdit?.published || "",
+    bookName: "",
+    published: "",
   });
 
   // extract necessary gql query
   const ALL_GRAPHQL_QUERIES = allGraphQLQueries();
 
   // graphql operations
-  const [updateBook, { data, loading, error }] = useMutation(
-    ALL_GRAPHQL_QUERIES.UPDATE_BOOK_MUTATION
+  const [addBook, { data, loading, error }] = useMutation(
+    ALL_GRAPHQL_QUERIES.ADD_BOOKS_MUTATION
   );
 
   console.log("data ", data, " erroor", error, " and loading ", loading);
@@ -34,32 +35,23 @@ export default function EditItemModal(props) {
   const onClickHandler = (e) => {
     console.log("Item Details", itemDetails);
     if (itemDetails.bookName) {
-      updateBook({
-        variables: {
-          updateId: props?.itemToEdit?._id,
-          bookData: {
-            name: itemDetails.bookName,
-          },
-        },
-      });
-
-      // close the modal and reset
-      props.editItemHandler();
+      addBook({ variables: { bookName: itemDetails.bookName } });
+      setItemDetails({ ...itemDetails, bookName: "", published: "" });
     }
   };
 
   return (
-    <section className="basic-modal-container edit-modal-container padding-1rem">
+    <section className="basic-modal-container padding-1rem">
       {data && (
         <Notification
-          notificationMessage={"Data deleted successfully"}
+          notificationMessage={"Data saved successfully"}
           notificationType={"success"}
         />
       )}
       <div className="title-text title-text-bordered">{props.modalTitle}</div>
       <i
         className="fa-solid fa-xmark icon close-icon"
-        onClick={props.editItemHandler}
+        onClick={props.addItemHandler}
         title="Close"
       ></i>
       <article className="basic-modal-details">
@@ -83,6 +75,7 @@ export default function EditItemModal(props) {
         />
       </article>
       <button onClick={onClickHandler}>{props.modalButtonText}</button>
+      {loading && <Loading />}
     </section>
   );
 }

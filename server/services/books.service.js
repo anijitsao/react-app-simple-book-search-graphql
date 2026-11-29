@@ -3,7 +3,7 @@ import {
   closeConnectionToDB,
   selectDB,
   convertToObjectId,
-} from "../helpers/dbHelpers.js";
+} from "../utils/db.utils.js";
 
 // all the db related process variables
 const { DB_NAME, COLLECTION_BOOKS } = process.env;

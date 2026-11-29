@@ -2,9 +2,9 @@
 
 A Simple Book Search Application using [React JS](https://react.dev/learn), a JavaScript library to make awesome UI by Facebook, [Node JS](https://nodejs.org/en/docs) with [AWS Lambda](https://aws.amazon.com/lambda/) and [MongoDB](https://docs.mongodb.com/). To connect with the Backend [GraphQL](https://graphql.org/) Server [Apollo Client](https://www.apollographql.com/docs/react/) is used while [Apollo Server](https://www.apollographql.com/docs/apollo-server/) is used to implement the Server.
 
-This application uses **component oriented UI** creation paradigm. All components are written in [JSX](https://react.dev/learn/writing-markup-with-jsx) and ES6 style and are combined to get a single build for production purpose using [Webpack 5](https://webpack.js.org/concepts/).
+This application uses **component oriented UI** creation paradigm. All components are written in [JSX](https://react.dev/learn/writing-markup-with-jsx) and ES6 style and are combined to get a single build for production purpose using [Vite](https://vite.dev/guide/).
 
-[Babel](https://babeljs.io/docs) is used to _transpile_ all [JSX](https://react.dev/learn/writing-markup-with-jsx) code to vanilla JavaScript. For UI creation [HTML5](https://www.w3schools.com/html/html5_intro.asp) and [CSS3](https://www.w3schools.com/css/) are used.
+[Oxc Transformer](https://vite.dev/guide/features#jsx) is used to _transpile_ all [JSX](https://react.dev/learn/writing-markup-with-jsx) code to vanilla JavaScript. For UI creation [HTML5](https://www.w3schools.com/html/html5_intro.asp) and [CSS3](https://www.w3schools.com/css/) are used.
 
 This is a _responsive web application_ for viewing in both Mobile and Desktop.
 
@@ -13,7 +13,7 @@ Back end is implemented using [Node JS](https://nodejs.org/en/docs) with [Apollo
 **This Application uses standalone GraphQL Server. For Backend Deployment with AWS Lambda details please check [aws-lambda branch](https://github.com/anijitsao/simple-apollo-server-graphql/tree/aws-lambda).**
 
 
-![Node JS](https://img.shields.io/badge/Node_JS-22.1.3-FFCD11?logo=nodedotjs&logoColor=FFCD11) ![Express JS](https://img.shields.io/badge/Express_JS-4.17.2-006D41?logo=express) ![npm](https://img.shields.io/badge/npm-10.1.3-00CA8E?logo=npm) ![MongoDB](https://img.shields.io/badge/Mongo_DB-5.1.2-green?logo=mongodb) ![React JS](https://img.shields.io/badge/React_JS-18.2.0-61DAFB?logo=react) ![Babel](https://img.shields.io/badge/Babel-7.21.5-F9DC3E?logo=babel) ![Webpack](https://img.shields.io/badge/Webpack-5.65.0-8DD6F9?logo=webpack) ![Apollo GraphQL](https://img.shields.io/badge/Apollo_GraphQL-4.5.0-311C87?logo=apollographql&logoColor=311C87) ![HTML5](https://img.shields.io/badge/HTML-5.0.0-E34826?logo=html5) ![CSS3](https://img.shields.io/badge/CSS-3.0.0-663399?logo=css&logoColor=00B265) ![Google Fonts](https://img.shields.io/badge/Google_Fonts-2.138.1-02B785?logo=googlefonts&logoColor=02B785) ![Font Awesome](https://img.shields.io/badge/Font_Awesome-5.15.0-538DD7?logo=fontawesome)
+![Node JS](https://img.shields.io/badge/Node_JS-26.4.0-FFCD11?logo=nodedotjs&logoColor=FFCD11) ![npm](https://img.shields.io/badge/npm-12.2.2-00CA8E?logo=npm) ![MongoDB](https://img.shields.io/badge/Mongo_DB-7.9.1-green?logo=mongodb) ![React JS](https://img.shields.io/badge/React_JS-19.3.1-61DAFB?logo=react) ![Vite](https://img.shields.io/badge/Vite-8.3.8-9135FF?logo=vite) ![JWT](https://img.shields.io/badge/JWT-9.0.3-003399?logo=jsonwebtokens&logoColor=003399) ![Apollo GraphQL](https://img.shields.io/badge/Apollo_GraphQL-5.5.2-311C87?logo=apollographql&logoColor=311C87) ![HTML5](https://img.shields.io/badge/HTML-5.0.0-E34826?logo=html5) ![CSS3](https://img.shields.io/badge/CSS-3.0.0-663399?logo=css&logoColor=00B265) ![Google Fonts](https://img.shields.io/badge/Google_Fonts-2.138.1-02B785?logo=googlefonts&logoColor=02B785) ![Font Awesome](https://img.shields.io/badge/Font_Awesome-7.3.1-538DD7?logo=fontawesome)
 
 
 ## Features
@@ -28,7 +28,7 @@ Back end is implemented using [Node JS](https://nodejs.org/en/docs) with [Apollo
  <li> It is a Full Stack Application with <b>Standalone GraphQL Server</b>. For the <b>Backend with AWS Lambda</b> please check the <a href="https://github.com/anijitsao/simple-apollo-server-graphql/tree/aws-lambda">aws-lambda branch</a>.</li>
 </ol>
 
-5. All the book details, authors and publication detils are stored in the [MongoDB Atlas](https://www.mongodb.com/cloud/atlas). This example uses a _free/ shared_ account. **So Please use it wisely**.
+5. All the book details, authors and publication detils are stored in the [MongoDB Atlas](https://www.mongodb.com/cloud/atlas). You can either have one account or use local installation of the same.
 
 <ol start=6>
  <li>Login feature is added. </li>
@@ -64,8 +64,8 @@ Install all the necessary dependecies and run the **client side** of the applica
 ```bash
 $ npm install
 
-# To serve the application we use a npm module named http-server
-$ npm run client-start
+# To serve the application vite preview is used
+$ npm run ui:start
 ```
 
 Now open **Another Terminal** and navigate to the same directory and run the **GraphQL Server**
@@ -74,7 +74,7 @@ Now open **Another Terminal** and navigate to the same directory and run the **G
 $ cd /path/to/react-app-simple-book-search-graphql
 
 # Run the GraphQL Server
-$ npm run server-start
+$ npm run server:start
 ```
 
 ### Login to book search

@@ -1,5 +1,5 @@
 // npm dependencies
-import { useMutation } from "@apollo/client";
+import { useMutation } from "@apollo/client/react";
 import { useState } from "react";
 
 // css

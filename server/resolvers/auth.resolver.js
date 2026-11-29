@@ -1,5 +1,5 @@
 // local dependencies
-import { createJWTToken } from "../helpers/jwtHelpers.js";
+import { createJWTToken } from "../utils/jwt.utils.js";
 
 const resolvers = {
   Query: {

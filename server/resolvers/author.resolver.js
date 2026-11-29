@@ -4,9 +4,9 @@ import {
   addAuthorToDB,
   deleteAuthorFromDB,
   updateAuthorToDB,
-} from "../dbRelated/AuthorsDbOps.js";
+} from "../services/authors.service.js";
 
-import { verifyJWTToken } from "../helpers/jwtHelpers.js";
+import { verifyJWTToken } from "../utils/jwt.utils.js";
 
 const resolvers = {
   Query: {

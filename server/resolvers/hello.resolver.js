@@ -1,4 +1,4 @@
-import { verifyJWTToken } from "../helpers/jwtHelpers.js";
+import { verifyJWTToken } from "../utils/jwt.utils.js";
 
 const resolvers = {
   Query: {

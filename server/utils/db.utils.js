@@ -1,5 +1,5 @@
 // local dependencies
-import { MongoClient, ObjectId } from "../libs/mongoClient.js";
+import { MongoClient, ObjectId } from "../libs/mongo.client.js";
 
 const createConnectionToDB = () => {
   const client = new MongoClient(process.env.URI_TO_CONNECT_MONGODB);
